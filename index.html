@@ -2,166 +2,126 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#05050b" />
-<meta name="description" content="Soparlys — pemutar musik liquid glass. Dengarkan sesi liquid, kapan saja." />
-<title>Soparlys — Music, but liquid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soparlys — Free Fire Profile</title>
+<meta name="description" content="Profil Free Fire Soparlys: UID, rank, statistik, karakter, dan senjata favorit." />
+<meta name="theme-color" content="#0a0a0f" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" /></
+head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="glow glow-1" aria-hidden="true"></div>
+<div class="glow glow-2" aria-hidden="true"></div>
 
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span>
-  <span class="blob b2"></span>
-  <span class="blob b3"></span>
-  <span class="blob b4"></span>
-</div>
-<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="#top">SOPAR<span>LYS</span></a>
+  <nav class="nav-links">
+    <a href="#stats">Statistik</a>
+    <a href="#rank">Rank</a>
+    <a href="#loadout">Loadout</a>
+  </nav></
+header>
 
-<div class="app">
-
-  <aside class="sidebar glass">
-    <a class="brand" href="#">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="url(#lg)" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#b794ff"/><stop offset="1" stop-color="#5ef2e0"/></linearGradient></defs></svg>
-      </span>
-      <span class="brand-name">Soparlys</span>
-    </a>
-
-    <nav class="nav">
-      <button class="nav-item is-active" data-view="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
-        Beranda
-      </button>
-      <button class="nav-item" data-view="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        Cari
-      </button>
-      <button class="nav-item" data-view="library">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="4" height="16" rx="1.4"/><rect x="11" y="4" width="4" height="16" rx="1.4"/><path d="m18.5 5.6 2.6 14"/></svg>
-        Koleksi
-      </button>
-    </nav>
-
-    <div class="pl-block">
-      <p class="pl-title">Playlist kamu</p>
-      <ul class="pl-list">
-        <li><button class="pl-item" data-i="0"><span class="pl-dot" style="--a:#8b5cff;--b:#22d3ee"></span>Liquid Session</button></li>
-        <li><button class="pl-item" data-i="3"><span class="pl-dot" style="--a:#ff5cae;--b:#ffb86b"></span>Midnight Drive</button></li>
-        <li><button class="pl-item" data-i="6"><span class="pl-dot" style="--a:#5ef2e0;--b:#4f7cff"></span>Focus Flow</button></li>
-        <li><button class="pl-item" data-i="9"><span class="pl-dot" style="--a:#ffb86b;--b:#ff5cae"></span>Sunset Rewind</button></li>
+<main id="top">
+  <section class="hero">
+    <div class="avatar">
+      <div class="avatar-ring"></div>
+      <div class="avatar-core">S</div>
+      <span class="dot-online" title="Online"></span>
+    </div>
+    <div class="hero-text">
+      <p class="kicker">FREE FIRE PLAYER PROFILE</p>
+      <h1>SOPARLYS</h1>
+      <p class="uid"><span>UID</span> <b id="uid">1234567890</b>
+        <button id="copyUid" class="mini-btn" type="button">Salin</button>
+      </p>
+      <ul class="badges">
+        <li class="badge">🇮🇩 Indonesia</li>
+        <li class="badge">Guild · SOPAR</li>
+        <li class="badge badge-gold">Level 70</li>
       </ul>
     </div>
+  </section>
 
-    <div class="sidebar-foot">
-      <span class="chip">HQ Audio</span>
-      <span class="chip">Offline</span>
+  <section id="stats" class="section reveal">
+    <h2 class="section-title"><span>01</span> Statistik</h2>
+    <div class="stat-grid">
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="4820">0</span></p><p class="stat-label">Matches</p></div>
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="1187">0</span></p><p class="stat-label">Wins</p></div>
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="3.42" data-dec="2">0</span></p><p class="stat-label">K/D Ratio</p></div>
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="58" data-suffix="%">0</span></p><p class="stat-label">Headshot</p></div>
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="730">0</span></p><p class="stat-label">MVP</p></div>
+      <div class="card stat"><p class="stat-value"><span class="count" data-target="24.6" data-dec="1" data-suffix="%">0</span></p><p class="stat-label">Win Rate</p></div>
     </div>
-  </aside>
 
-  <main class="main glass">
-    <header class="topbar">
-      <div class="arrows">
-        <button class="round-btn" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="round-btn" aria-label="Maju"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="card bars">
+      <div class="bar-row"><span>Akurasi</span><div class="bar"><i class="bar-fill" data-val="76"></i></div><b>76%</b></div>
+      <div class="bar-row"><span>Headshot</span><div class="bar"><i class="bar-fill" data-val="58"></i></div><b>58%</b></div>
+      <div class="bar-row"><span>Survival</span><div class="bar"><i class="bar-fill" data-val="64"></i></div><b>64%</b></div>
+      <div class="bar-row"><span>Support</span><div class="bar"><i class="bar-fill" data-val="41"></i></div><b>41%</b></div>
+    </div>
+  </section>
+
+  <section id="rank" class="section reveal">
+    <h2 class="section-title"><span>02</span> Rank</h2>
+    <div class="rank-grid">
+      <article class="card rank rank-br">
+        <p class="rank-mode">Battle Royale</p>
+        <h3 class="rank-name">GRANDMASTER III</h3>
+        <p class="rank-pts"><span class="count" data-target="5240">0</span> pts</p>
+        <div class="bar"><i class="bar-fill" data-val="82"></i></div>
+        <p class="rank-note">Top 1.2% server Indonesia</p>
+      </article>
+      <article class="card rank rank-cs">
+        <p class="rank-mode">Clash Squad</p>
+        <h3 class="rank-name">HEROIC</h3>
+        <p class="rank-pts"><span class="count" data-target="3088">0</span> pts</p>
+        <div class="bar"><i class="bar-fill" data-val="68"></i></div>
+        <p class="rank-note">Winrate CS 67% · 214 match</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="loadout" class="section reveal">
+    <h2 class="section-title"><span>03</span> Loadout</h2>
+    <div class="loadout-grid">
+      <div class="card">
+        <h3 class="card-title">Karakter Favorit</h3>
+        <ul class="chips">
+          <li class="chip">Alok <small>DJ Alok</small></li>
+          <li class="chip">Chrono <small>Time Turner</small></li>
+          <li class="chip">Wukong <small>Camouflage</small></li>
+          <li class="chip">Kelly <small>Dash</small></li>
+        </ul>
       </div>
-
-      <label class="searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="search" type="search" placeholder="Mau dengar apa hari ini?" autocomplete="off" />
-      </label>
-
-      <div class="user-chip">
-        <span class="avatar">S</span>
-        <span class="user-name">sopar</span>
+      <div class="card">
+        <h3 class="card-title">Senjata Andalan</h3>
+        <ul class="chips">
+          <li class="chip">M1887 <small>Shotgun</small></li>
+          <li class="chip">M4A1 <small>Rifle</small></li>
+          <li class="chip">AK47 <small>Rifle</small></li>
+          <li class="chip">Kar98k <small>Sniper</small></li>
+        </ul>
       </div>
-    </header>
-
-    <div class="content" id="content">
-
-      <section class="hero">
-        <p class="eyebrow">Soparlys Originals</p>
-        <h1>Liquid Session</h1>
-        <p class="hero-sub">12 lagu · nuansa ambient, neo-soul, dan elektronik cair. Direkam khusus untuk malam yang pelan.</p>
-        <div class="hero-actions">
-          <button class="btn-primary" id="hero-play">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            Putar sekarang
-          </button>
-          <button class="btn-ghost" id="hero-follow">Ikuti</button>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Trending sekarang</h2>
-          <button class="link">Lihat semua</button>
-        </div>
-        <div class="grid" id="gridTrending"></div>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Album &amp; playlist</h2>
-          <button class="link">Jelajahi</button>
-        </div>
-        <div class="grid" id="gridAlbums"></div>
-      </section>
-
-      <p class="empty" id="empty" hidden>Tidak ada hasil. Coba kata kunci lain.</p>
-      <p class="foot-note">Soparlys · dibuat dengan kaca cair dan sedikit rindu.</p>
+      <div class="card">
+        <h3 class="card-title">Info</h3>
+        <ul class="info-list">
+          <li><span>Server</span><b>Indonesia</b></li>
+          <li><span>Role</span><b>Rusher / IGL</b></li>
+          <li><span>Main Mode</span><b>BR Squad</b></li>
+          <li><span>Status</span><b class="online">Online</b></li>
+        </ul>
+      </div>
     </div>
-  </main>
-</div>
+  </section>
+</main><
 
-<footer class="player glass">
-  <div class="now">
-    <div class="np-cover" id="npCover" aria-hidden="true"><span id="npLetter">L</span></div>
-    <div class="np-meta">
-      <strong id="npTitle">—</strong>
-      <span id="npArtist">Pilih lagu untuk mulai</span>
-    </div>
-    <button class="icon-btn" id="likeBtn" aria-label="Suka" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
-    </button>
-  </div>
-
-  <div class="controls">
-    <div class="btns">
-      <button class="icon-btn small" id="shuffleBtn" aria-label="Acak" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5L17 17h4"/><path d="M3 17h3.5l3.2-3.2"/><path d="M14.4 10.2 17 7h4"/><path d="M17.5 4 21 7l-3.5 3"/><path d="M17.5 14 21 17l-3.5 3"/></svg>
-      </button>
-      <button class="icon-btn" id="prevBtn" aria-label="Sebelumnya">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5.5v13l-9-6.5z"/><rect x="5" y="5.5" width="2.4" height="13" rx="1.2"/></svg>
-      </button>
-      <button class="play-btn" id="playBtn" aria-label="Putar">
-        <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8.5 5.2v13.6L19 12z"/></svg>
-      </button>
-      <button class="icon-btn" id="nextBtn" aria-label="Berikutnya">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5v13l9-6.5z"/><rect x="16.6" y="5.5" width="2.4" height="13" rx="1.2"/></svg>
-      </button>
-      <button class="icon-btn small" id="repeatBtn" aria-label="Ulangi" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>
-      </button>
-    </div>
-
-    <div class="seek-row">
-      <span class="t" id="tCur">0:00</span>
-      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu" />
-      <span class="t" id="tDur">0:00</span>
-    </div>
-  </div>
-
-  <div class="extras">
-    <button class="icon-btn small" id="muteBtn" aria-label="Bisukan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9a4.5 4.5 0 0 1 0 6"/><path d="M18.6 6.6a8 8 0 0 1 0 10.8"/></svg>
-    </button>
-    <input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume" />
-  </div>
-</footer>
+footer class="footer">
+  <p>© <span id="year">2025</span> Soparlys — fan profile page. Tidak berafiliasi dengan Garena.</p></
+footer>
 
 <script src="app.js"></script>
 </body>
