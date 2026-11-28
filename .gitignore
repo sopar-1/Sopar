@@ -1,0 +1,11 @@
+# kredensial — JANGAN di-push
+apikey.txt
+namafile.txt
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.pyc
+*.log
+.DS_Store
