@@ -371,6 +371,37 @@ h1{
 
 /* ---------- Recruit ---------- */
 .recruit{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+
+/* ---------- RULES / TATA TERTIB ---------- */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;align-items:start}
+.rule-card{
+  background:#fff;border:var(--line);box-shadow:var(--shadow);padding:1.4rem;
+}
+.rule-card--wide{grid-column:1 / -1}
+.rule-card .card-title{margin-bottom:.9rem}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;flex:0 0 28px;margin-right:.55rem;
+  background:var(--ink);color:var(--lime);border-radius:50%;
+  font-family:var(--font-mono);font-size:.78rem;font-weight:700;line-height:1;
+}
+.rule-list{display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
+.rule-list li{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;line-height:1.5}
+.rule-list li b{color:var(--ink)}
+.rule-list .ic{width:17px;height:17px;flex:0 0 17px;margin-top:.18rem}
+.rule-list .ic.ok{stroke:#16a34a}
+.rule-list .ic.no{stroke:var(--flame)}
+.rule-tag{
+  display:inline-block;margin-bottom:.6rem;padding:.15rem .5rem;
+  border:var(--line-thin);border-radius:var(--r);
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.rule-tag--ok{background:#dcfce7}
+.rule-tag--no{background:#ffe4e0}
+.rule-tag--warn{background:var(--amber)}
+.rule-card .note{margin-top:1rem;margin-bottom:0}
+@media (max-width:760px){.rules{grid-template-columns:1fr}}
+
 .req-card,.faq-wrap{
   background:#fff;border:var(--line);box-shadow:var(--shadow);
   padding:1.5rem;
