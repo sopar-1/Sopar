@@ -81,18 +81,16 @@
       <span class="brand-text">Havoc<em>Squad</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-      <a href="index.html" aria-current="page"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
-      <a href="#rules"><svg class="ic"><use href="#i-shield"/></svg><span>Rules</span></a>
-      <a href="chat.html"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
+      <a href="#home" data-view="home" aria-current="page"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
+      <a href="#chat" data-view="chat"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn--flame btn--sm" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
-    </div>
   </div></header>
 
 <main id="top">
 
-  <section class="hero wrap" aria-labelledby="heroTitle">
+  <div class="view" id="viewHome">
+
+<section class="hero wrap" aria-labelledby="heroTitle">
     <div class="hero-copy" data-reveal>
       <p class="kicker"><svg class="ic"><use href="#i-flame"/></svg>Komunitas Free Fire &amp; SAMP · Region ID</p>
       <h1 id="heroTitle">Havoc<br /><span class="hl">Squad</span></h1>
@@ -507,9 +505,6 @@
       </div>
     </div>
   </section>
-
-  </main>
-
 <footer class="foot">
   <div class="wrap foot-inner">
     <a class="brand" href="#top">
@@ -520,13 +515,160 @@
     <a class="btn btn--sm" href="#top"><svg class="ic"><use href="#i-arrow-up"/></svg>Ke Atas</a>
   </div>
 </footer>
+</div>
+
+<div class="view" id="viewChat" hidden>
+
+<section class="sec wrap" id="chatSection" aria-labelledby="chatTitle">
+    <div class="sec-head">
+      <p class="kicker"><svg class="ic"><use href="#i-msg"/></svg>Live Chat</p>
+      <h2 id="chatTitle">Chat <span class="hl-2">komunitas</span></h2>
+      <p class="sec-sub">Ruang obrolan resmi anggota. Masuk dengan akun HAVOC SQUAD untuk bergabung dan mengirim pesan.</p>
+    </div>
+
+    <div class="dc" id="dc">
+      <!-- ============ GERBANG LOGIN ============ -->
+      <div class="dc-gate" id="dcGate">
+        <div class="dc-gate-card">
+          <div class="dc-gate-head">
+            <span class="dc-logo"><svg class="ic"><use href="#i-skull"/></svg></span>
+            <div class="dc-gate-titlebox">
+              <h3 class="dc-gate-title">Havoc<span>Squad</span> Live Chat</h3>
+              <p class="mono">Silakan masuk untuk bergabung ke ruang obrolan</p>
+            </div>
+            <span class="dc-badge mono"><svg class="ic"><use href="#i-lock"/></svg>Khusus anggota</span>
+          </div>
+
+          <div class="dc-tabs" role="tablist" aria-label="Masuk atau daftar">
+            <button class="dc-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="masuk">Masuk</button>
+            <button class="dc-tab" type="button" role="tab" aria-selected="false" data-auth-tab="daftar">Daftar</button>
+          </div>
+
+          <form class="dc-form" id="dcLoginForm" data-panel="masuk" novalidate>
+            <label class="field">
+              <span>Nama pengguna <b>*</b></span>
+              <input name="uid" type="text" maxlength="20" placeholder="sopar" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            </label>
+            <label class="field">
+              <span>Kata sandi <b>*</b></span>
+              <input name="password" type="password" maxlength="64" placeholder="••••••••" autocomplete="current-password" required />
+            </label>
+            <button class="btn btn--flame dc-submit" type="submit"><svg class="ic"><use href="#i-arrow-right"/></svg>Masuk ke chat</button>
+          </form>
+
+          <form class="dc-form" id="dcRegForm" data-panel="daftar" hidden novalidate>
+            <div class="dc-form-row">
+              <label class="field">
+                <span>Nama pengguna <b>*</b></span>
+                <input name="uid" type="text" maxlength="20" minlength="3" placeholder="Contoh: sopar" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+              </label>
+              <label class="field">
+                <span>Nama tampilan <b>*</b></span>
+                <input name="name" type="text" maxlength="24" placeholder="Contoh: Sopar" autocomplete="nickname" required />
+              </label>
+            </div>
+            <div class="dc-form-row">
+              <label class="field">
+                <span>Kata sandi <b>*</b></span>
+                <input name="password" type="password" maxlength="64" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" required />
+              </label>
+              <label class="field">
+                <span>Ulangi kata sandi <b>*</b></span>
+                <input name="password2" type="password" maxlength="64" minlength="6" placeholder="Ulangi kata sandi" autocomplete="new-password" required />
+              </label>
+            </div>
+            <button class="btn btn--flame dc-submit" type="submit"><svg class="ic"><use href="#i-check"/></svg>Buat akun</button>
+          </form>
+
+          <p class="dc-msg mono" id="dcGateMsg" role="status" aria-live="polite"></p>
+          <p class="dc-fine mono"><svg class="ic"><use href="#i-lock"/></svg>Kata sandi Anda disimpan secara aman dan tidak dapat dilihat oleh siapa pun.</p>
+        </div>
+      </div>
+
+      <!-- ============ SHELL CHAT ============ -->
+      <div class="dc-shell" id="dcShell" hidden>
+        <aside class="dc-rail">
+          <div class="dc-comm">
+            <span class="dc-logo dc-logo--sm"><svg class="ic"><use href="#i-flame"/></svg></span>
+            <div>
+              <b>Havoc Squad</b>
+              <span class="mono">komunitas · id</span>
+            </div>
+          </div>
+          <p class="dc-rail-label mono">Kanal teks</p>
+          <nav class="dc-channels" id="dcChannels" aria-label="Kanal chat"></nav>
+          <div class="dc-me" id="dcMe">
+            <span class="dc-avatar" id="dcMeAvatar">S</span>
+            <div class="dc-me-info">
+              <b id="dcMeName">—</b>
+              <span class="mono" id="dcMeRole">anggota</span>
+            </div>
+            <button class="icon-btn dc-logout" id="dcLogout" type="button" title="Keluar" aria-label="Keluar dari chat"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+        </aside>
+
+        <section class="dc-main">
+          <header class="dc-top">
+            <div class="dc-top-title">
+              <span class="dc-hash">#</span>
+              <b id="dcChanName">umum</b>
+              <span class="mono" id="dcChanDesc"></span>
+            </div>
+            <div class="dc-top-actions">
+              <span class="dc-live mono" id="dcLive"><i class="dot"></i><span id="dcLiveText">menghubungkan…</span></span>
+              <button class="btn btn--sm dc-admin-btn" id="dcAdminBtn" type="button" hidden><svg class="ic"><use href="#i-shield"/></svg>Pengurus</button>
+            </div>
+          </header>
+
+          <div class="dc-log" id="dcLog" role="log" aria-live="polite" aria-label="Pesan chat"></div>
+
+          <div class="dc-lockbar" id="dcLockBar" hidden>
+            <svg class="ic"><use href="#i-lock"/></svg>
+            <span id="dcLockText"></span>
+          </div>
+
+          <form class="dc-compose" id="dcForm" novalidate>
+            <input type="text" id="dcInput" name="text" maxlength="500" placeholder="Tulis pesan…" autocomplete="off" aria-label="Pesan" />
+            <button class="btn btn--flame dc-sendbtn" id="dcSend" type="submit"><svg class="ic"><use href="#i-send"/></svg>Kirim</button>
+          </form>
+          <p class="dc-status mono" id="dcStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="dc-side">
+          <h4 class="dc-side-title">Anggota <span class="mono" id="dcMemCount">0</span></h4>
+          <ul class="dc-memlist" id="dcMemberList"></ul>
+        </aside>
+      </div>
+
+      <!-- ============ PANEL ADMIN ============ -->
+      <div class="dc-admin" id="dcAdmin" hidden>
+        <header class="dc-admin-head">
+          <h3><svg class="ic"><use href="#i-shield"/></svg>Panel Pengurus</h3>
+          <button class="icon-btn" id="dcAdminClose" type="button" aria-label="Tutup panel admin"><svg class="ic"><use href="#i-x"/></svg></button>
+        </header>
+        <div class="dc-admin-key" id="dcAdminKeyBox">
+          <label class="field">
+            <span>Kunci pengurus <b>*</b></span>
+            <input type="password" id="dcAdminKey" placeholder="masukkan kunci pengurus" autocomplete="off" />
+          </label>
+          <button class="btn btn--sm" id="dcAdminKeySave" type="button"><svg class="ic"><use href="#i-check"/></svg>Simpan</button>
+        </div>
+        <p class="dc-admin-hint mono">Kunci hanya tersimpan di perangkat ini dan dipakai untuk mengesahkan tindakan moderasi.</p>
+        <ul class="dc-admin-list" id="dcAdminList"></ul>
+        <p class="dc-msg mono" id="dcAdminMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+  </main>
+
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah">
-  <a class="bn-item" href="index.html" aria-current="page"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
-  <a class="bn-item" href="#rules"><svg class="ic"><use href="#i-shield"/></svg><span>Rules</span></a>
-  <a class="bn-item" href="#roster"><svg class="ic"><use href="#i-users"/></svg><span>Roster</span></a>
-  <a class="bn-item" href="chat.html"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
-  <a class="bn-item bn-item--cta" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
+  <a class="bn-item" href="#home" data-view="home"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
+  <a class="bn-item" href="#chat" data-view="chat"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -535,5 +677,7 @@
 <script src="firebase.js" defer></script>
 <script src="firebase-bind.js" defer></script>
 <script src="app.js" defer></script>
+<script src="chat.js" defer></script>
+<script src="router.js" defer></script>
 </body>
 </html>

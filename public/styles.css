@@ -955,3 +955,10 @@ h1{
    (.dc-gate display:flex dan .btn display:inline-flex sebelumnya menimpa hidden,
    sehingga form login tetap terlihat setelah berhasil masuk) */
 [hidden]{display:none!important}
+
+/* ---------- View tunggal (Home & Chat dalam satu halaman) ---------- */
+.view[hidden]{display:none!important}
+.view{animation:viewIn .22s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+body[data-route="chat"] .only-home{display:none!important}
