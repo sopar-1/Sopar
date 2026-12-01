@@ -1,0 +1,21 @@
+{
+  "name": "sopar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HAVOC SQUAD — situs statis neo-brutalism dengan backend Firebase Realtime Database",
+  "type": "commonjs",
+  "scripts": {
+    "serve": "python3 -m http.server 8099"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sopar-1/sopar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sopar-1/sopar/issues"
+  },
+  "homepage": "https://github.com/sopar-1/sopar#readme",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

@@ -10,3 +10,7 @@ __pycache__/
 *.log
 .DS_Store
 sopar.py
+
+# deps & scratch (termux)
+node_modules/
+.work/

@@ -449,6 +449,60 @@ h1{
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- Form Pendaftaran (Firebase) ---------- */
+.form-card{
+  background:#fff;border:var(--line);
+  box-shadow:var(--shadow-lg);
+  padding:1.5rem;
+}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.form-head .card-title{margin:0}
+.form-live{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;
+  background:var(--ink);color:var(--paper);
+  padding:.2rem .55rem;
+}
+.form-live .dot{width:7px;height:7px;background:var(--lime);border-radius:50%;animation:pulse 1.6s infinite}
+.form-live[data-kind="err"] .dot,#fbBadge[data-state="error"] .dot{background:var(--flame);animation:none}
+#fbBadge[data-state="live"] .dot{background:var(--lime)}
+#fbBadge[data-state="warn"] .dot{background:var(--amber)}
+#fbBadge[data-state="error"]{background:var(--flame)}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-bottom:.9rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.form-grid .field{margin-bottom:0}
+.field>span{
+  font-family:var(--font-mono);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  display:flex;align-items:center;gap:.3rem;
+}
+.field>span b{color:var(--flame)}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;font-size:.9rem;
+  color:var(--ink);background:var(--paper);
+  border:var(--line-thin);border-radius:var(--r);
+  padding:.6rem .7rem;
+  box-shadow:3px 3px 0 0 rgba(11,11,15,.14);
+  transition:box-shadow .15s,transform .15s,background .15s;
+}
+.field textarea{resize:vertical;min-height:80px;font-family:var(--font-body)}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:2rem}
+.field input::placeholder,.field textarea::placeholder{color:#8a8a96}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;background:#fff;
+  box-shadow:4px 4px 0 0 var(--flame);
+  transform:translate(-1px,-1px);
+}
+.field input:invalid:not(:placeholder-shown),.field.is-bad input{border-color:var(--flame)}
+
+.form-foot{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.2rem}
+.form-status{margin:0;font-size:.76rem;letter-spacing:.02em}
+.form-status[data-kind="err"]{color:var(--flame);font-weight:700}
+.form-status[data-kind="ok"]{color:#15803d;font-weight:700}
+.form-status[data-kind="wait"]{color:#a16207}
+.btn[disabled]{opacity:.6;cursor:not-allowed;box-shadow:2px 2px 0 0 var(--ink)}
+
 /* ---------- Reveal ---------- */
 [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
 [data-reveal].in{opacity:1;transform:none}
@@ -491,4 +545,11 @@ h1{
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}
+}
+
+/* ---------- Form: responsive ---------- */
+@media (max-width:760px){
+  .form-grid{grid-template-columns:1fr}
+  .form-card{padding:1.1rem}
+  .form-foot .btn{width:100%;justify-content:center}
 }

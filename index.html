@@ -84,7 +84,7 @@
       <a href="#kontak"><svg class="ic"><use href="#i-send"/></svg><span>Kontak</span></a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn--flame btn--sm" href="#kontak"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
+      <a class="btn btn--flame btn--sm" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
       <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
         <svg class="ic ic-menu"><use href="#i-menu"/></svg>
         <svg class="ic ic-close"><use href="#i-x"/></svg>
@@ -100,15 +100,15 @@
       <h1 id="heroTitle">Havoc<br /><span class="hl">Squad</span></h1>
       <p class="lede">Satu squad, satu misi: bikin lobby bergetar. Rotasi rapi, komunikasi jelas, dan tidak pernah turun tanpa damage.</p>
       <div class="hero-cta">
-        <a class="btn btn--ink" href="#rekrutmen"><svg class="ic"><use href="#i-shield"/></svg>Gabung Squad</a>
+        <a class="btn btn--ink" href="#daftar"><svg class="ic"><use href="#i-shield"/></svg>Gabung Squad</a>
         <a class="btn" href="#roster"><svg class="ic"><use href="#i-users"/></svg>Lihat Roster</a>
       </div>
       <ul class="chips">
-        <li class="chip"><svg class="ic"><use href="#i-id-card"/></svg>Tag <b>HVC</b>
+        <li class="chip"><svg class="ic"><use href="#i-id-card"/></svg>Tag <b id="chipTag">HVC</b>
           <button class="icon-btn js-copy" data-copy="HVC" data-label="Tag HVC" type="button" aria-label="Salin tag HVC"><svg class="ic"><use href="#i-copy"/></svg></button>
         </li>
-        <li class="chip"><svg class="ic"><use href="#i-users"/></svg><b>42</b> Member</li>
-        <li class="chip"><svg class="ic"><use href="#i-crosshair"/></svg>Tier <b>Heroic</b></li>
+        <li class="chip"><svg class="ic"><use href="#i-users"/></svg><b id="chipMembers">42</b> Member</li>
+        <li class="chip"><svg class="ic"><use href="#i-crosshair"/></svg>Tier <b id="chipTier">Heroic</b></li>
       </ul>
     </div>
 
@@ -116,14 +116,14 @@
       <span class="sticker">Est. 2021</span>
       <div class="gc-head">
         <span class="gc-title"><svg class="ic"><use href="#i-shield"/></svg>Guild Card</span>
-        <span class="badge"><span class="dot"></span>Aktif</span>
+        <span class="badge" id="fbBadge" title="Status server Firebase"><span class="dot"></span><span id="fbBadgeText">Menghubungkan…</span></span>
       </div>
       <p class="gc-tag">HVC</p>
       <ul class="gc-rows">
-        <li><svg class="ic"><use href="#i-crown"/></svg><span>Leader</span><b>Soparlys</b></li>
-        <li><svg class="ic"><use href="#i-globe"/></svg><span>Region</span><b>Indonesia</b></li>
-        <li><svg class="ic"><use href="#i-clock"/></svg><span>Jam Aktif</span><b>20.00-24.00</b></li>
-        <li><svg class="ic"><use href="#i-chart"/></svg><span>Win Rate</span><b>87%</b></li>
+        <li><svg class="ic"><use href="#i-crown"/></svg><span>Leader</span><b id="gcLeader">Soparlys</b></li>
+        <li><svg class="ic"><use href="#i-globe"/></svg><span>Region</span><b id="gcRegion">Indonesia</b></li>
+        <li><svg class="ic"><use href="#i-clock"/></svg><span>Jam Aktif</span><b id="gcHours">20.00-24.00</b></li>
+        <li><svg class="ic"><use href="#i-chart"/></svg><span>Win Rate</span><b id="gcWin">87%</b></li>
       </ul>
       <div class="gc-foot">
         <span class="stars" aria-label="Rating 5 dari 5">
@@ -137,22 +137,22 @@
   <section class="stats wrap" aria-label="Statistik guild">
     <article class="stat" data-reveal>
       <span class="stat-ic"><svg class="ic"><use href="#i-users"/></svg></span>
-      <p class="stat-num" data-count="42">0</p>
+      <p class="stat-num" id="statMembers" data-count="42">0</p>
       <p class="stat-lbl">Anggota Aktif</p>
     </article>
     <article class="stat" data-reveal>
       <span class="stat-ic"><svg class="ic"><use href="#i-chart"/></svg></span>
-      <p class="stat-num" data-count="87" data-suffix="%">0</p>
+      <p class="stat-num" id="statWin" data-count="87" data-suffix="%">0</p>
       <p class="stat-lbl">Win Rate Scrim</p>
     </article>
     <article class="stat" data-reveal>
       <span class="stat-ic"><svg class="ic"><use href="#i-trophy"/></svg></span>
-      <p class="stat-num" data-count="128">0</p>
+      <p class="stat-num" id="statTrophy" data-count="128">0</p>
       <p class="stat-lbl">Trofi Turnamen</p>
     </article>
     <article class="stat" data-reveal>
       <span class="stat-ic"><svg class="ic"><use href="#i-flame"/></svg></span>
-      <p class="stat-num" data-count="5">0</p>
+      <p class="stat-num" id="statYears" data-count="5">0</p>
       <p class="stat-lbl">Tahun Berdiri</p>
     </article>
   </section>
@@ -193,7 +193,7 @@
       <button class="filter" data-filter="support" type="button"><svg class="ic"><use href="#i-shield"/></svg>Support</button>
     </div>
 
-    <div class="roster" id="rosterGrid">
+    <div class="roster" id="rosterGrid" aria-live="polite">
       <article class="member" data-role="igl" data-reveal>
         <div class="member-top"><span class="m-av m-av--flame"><svg class="ic"><use href="#i-crown"/></svg></span><span class="m-tag">HVC 01</span></div>
         <h3>Soparlys</h3>
@@ -312,6 +312,62 @@
     </div>
   </section>
 
+
+  <section class="sec wrap" id="daftar" aria-labelledby="daftarTitle">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><svg class="ic"><use href="#i-send"/></svg>Formulir Pendaftaran</p>
+      <h2 id="daftarTitle">Kirim data <span class="hl-2">trial</span></h2>
+      <p class="sec-sub">Data langsung masuk ke server Firebase dan dibaca leader secara realtime.</p>
+    </div>
+    <form class="form-card" id="joinForm" novalidate data-reveal>
+      <div class="form-head">
+        <h3 class="card-title"><svg class="ic"><use href="#i-id-card"/></svg>Data Pemain</h3>
+        <span class="mono form-live" id="formLive"><span class="dot"></span><span id="formLiveText">siap</span></span>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Nama IGN <b>*</b></span>
+          <input type="text" name="ign" required maxlength="24" placeholder="cth. HavocZaki" autocomplete="nickname" />
+        </label>
+        <label class="field">
+          <span>UID Free Fire <b>*</b></span>
+          <input type="text" name="uid" required inputmode="numeric" pattern="[0-9 ]{6,20}" maxlength="20" placeholder="cth. 8842 1190" />
+        </label>
+        <label class="field">
+          <span>Role utama <b>*</b></span>
+          <select name="role" required>
+            <option value="">Pilih role…</option>
+            <option value="rusher">Rusher</option>
+            <option value="sniper">Sniper</option>
+            <option value="support">Support</option>
+            <option value="igl">IGL</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Kontak WA / Discord <b>*</b></span>
+          <input type="text" name="contact" required maxlength="40" placeholder="cth. 0812xxxx / havoc#0001" />
+        </label>
+        <label class="field field--sm">
+          <span>K/D</span>
+          <input type="text" name="kd" inputmode="decimal" maxlength="6" placeholder="cth. 3.4" />
+        </label>
+        <label class="field field--sm">
+          <span>Headshot %</span>
+          <input type="text" name="hs" inputmode="numeric" maxlength="4" placeholder="cth. 30" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Pengalaman / catatan</span>
+        <textarea name="note" rows="3" maxlength="400" placeholder="Turnamen yang pernah diikuti, jadwal aktif, dsb."></textarea>
+      </label>
+      <div class="form-foot">
+        <button class="btn btn--ink" type="submit" id="joinSubmit"><svg class="ic"><use href="#i-send"/></svg>Kirim Pendaftaran</button>
+        <p class="mono form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+      <p class="note"><svg class="ic"><use href="#i-lock"/></svg>Data tersimpan di Realtime Database project <b>jasaja-72470</b> pada path <span class="mono">/sopar/pendaftaran</span>.</p>
+    </form>
+  </section>
+
   <section class="sec wrap" id="kontak" aria-labelledby="joinTitle">
     <div class="join" data-reveal>
       <p class="kicker kicker--light"><svg class="ic"><use href="#i-flame"/></svg>Batch #12 · Slot Terbatas</p>
@@ -343,6 +399,10 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+<script src="firebase.js" defer></script>
+<script src="firebase-bind.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

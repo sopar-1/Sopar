@@ -100,29 +100,29 @@
     $$('[data-count]').forEach(countUp);
   }
 
-  /* ---------- Filter roster ---------- */
-  const filterBtns = $$('.filter');
-  const members = $$('#rosterGrid .member');
+  /* ---------- Filter roster (delegated: tahan render ulang dari Firebase) ---------- */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (!btn) return;
+    const role = btn.dataset.filter;
+    $$('.filter').forEach((b) => b.classList.toggle('is-active', b === btn));
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const role = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      let shown = 0;
-      members.forEach((m) => {
-        const match = role === 'all' || m.dataset.role === role;
-        m.classList.toggle('is-hidden', !match);
-        if (match) shown++;
-      });
-      // animasi ringan saat filter berubah
-      members.forEach((m) => {
-        if (m.classList.contains('is-hidden')) return;
-        m.style.animation = 'none';
-        void m.offsetWidth;
-        m.style.animation = '';
-      });
-      toast(shown + ' anggota ditampilkan');
+    const members = $$('#rosterGrid .member');
+    let shown = 0;
+    members.forEach((m) => {
+      const match = role === 'all' || m.dataset.role === role;
+      m.classList.toggle('is-hidden', !match);
+      if (match) shown++;
     });
+
+    members.forEach((m) => {
+      if (m.classList.contains('is-hidden')) return;
+      m.style.animation = 'none';
+      void m.offsetWidth;
+      m.style.animation = '';
+    });
+
+    toast(shown + ' anggota ditampilkan');
   });
 
   /* ---------- FAQ accordion ---------- */
