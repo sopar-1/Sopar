@@ -372,35 +372,54 @@ h1{
 /* ---------- Recruit ---------- */
 .recruit{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
 
-/* ---------- RULES / TATA TERTIB ---------- */
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;align-items:start}
-.rule-card{
-  background:#fff;border:var(--line);box-shadow:var(--shadow);padding:1.4rem;
+/* ---------- RULES / TATA TERTIB (TABEL) ---------- */
+.rules-box{
+  background:#fff;border:var(--line);box-shadow:var(--shadow);
+  overflow:hidden;
 }
-.rule-card--wide{grid-column:1 / -1}
-.rule-card .card-title{margin-bottom:.9rem}
-.rule-num{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:28px;height:28px;flex:0 0 28px;margin-right:.55rem;
-  background:var(--ink);color:var(--lime);border-radius:50%;
-  font-family:var(--font-mono);font-size:.78rem;font-weight:700;line-height:1;
+.rules-table{width:100%;border-collapse:collapse;table-layout:auto}
+.rules-table thead th{
+  background:var(--ink);color:var(--paper);text-align:left;
+  padding:.75rem .9rem;font-family:var(--font-display);
+  font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
 }
-.rule-list{display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
-.rule-list li{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;line-height:1.5}
-.rule-list li b{color:var(--ink)}
-.rule-list .ic{width:17px;height:17px;flex:0 0 17px;margin-top:.18rem}
-.rule-list .ic.ok{stroke:#16a34a}
-.rule-list .ic.no{stroke:var(--flame)}
-.rule-tag{
-  display:inline-block;margin-bottom:.6rem;padding:.15rem .5rem;
-  border:var(--line-thin);border-radius:var(--r);
-  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+.rules-table tbody td{
+  padding:.72rem .9rem;border-top:var(--line-thin);
+  font-size:.9rem;line-height:1.45;vertical-align:top;
 }
-.rule-tag--ok{background:#dcfce7}
-.rule-tag--no{background:#ffe4e0}
-.rule-tag--warn{background:var(--amber)}
-.rule-card .note{margin-top:1rem;margin-bottom:0}
-@media (max-width:760px){.rules{grid-template-columns:1fr}}
+.rules-table tbody tr:nth-child(even){background:#faf8f1}
+.rules-table tbody tr:hover{background:#fff9e3}
+.rt-no{width:56px;text-align:center;font-family:var(--font-mono);font-weight:700;color:#6b6b78}
+.rt-sanksi{width:190px;font-size:.84rem;color:#3d3d47}
+.rt-tag{
+  display:inline-block;padding:.12rem .5rem;border:var(--line-thin);
+  border-radius:var(--r);font-family:var(--font-mono);
+  font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
+}
+.rt-wajib{background:#dcfce7}
+.rt-larang{background:#ffe4e0}
+.rt-jadwal{background:var(--amber)}
+.rt-etika{background:#dbe6ff}
+.rules-note{margin:1rem 1.1rem 1.1rem;display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem}
+.rules-note .ic{width:16px;height:16px;flex:0 0 16px;margin-top:.15rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* tabel -> kartu saat layar kecil */
+@media (max-width:760px){
+  .rules-box{box-shadow:var(--shadow-sm)}
+  .rules-table thead{display:none}
+  .rules-table,.rules-table tbody,.rules-table tr,.rules-table td{display:block;width:auto}
+  .rules-table tr{border-top:var(--line-thin);padding:.35rem 0}
+  .rules-table tr:first-child{border-top:0}
+  .rules-table tbody td{border:0;padding:.3rem 1rem;display:flex;gap:.7rem;align-items:flex-start}
+  .rules-table tbody td::before{
+    content:attr(data-l);flex:0 0 88px;
+    font-family:var(--font-mono);font-size:.66rem;letter-spacing:.05em;
+    text-transform:uppercase;color:#6b6b78;padding-top:.15rem;
+  }
+  .rt-no{text-align:left;width:auto}
+  .rt-sanksi{width:auto}
+}
 
 .req-card,.faq-wrap{
   background:#fff;border:var(--line);box-shadow:var(--shadow);
