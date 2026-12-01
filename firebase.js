@@ -48,6 +48,13 @@ window.HVCFB = (function () {
       .catch(err => { console.warn('[Firebase] get ' + path, err.message); return null; });
   }
 
+  /* Seperti get(), tapi error jaringan/permission dilempar (bukan jadi null). */
+  function getStrict(path) {
+    const r = ref(path);
+    if (!r) return Promise.reject(new Error('Firebase tidak aktif'));
+    return r.once('value').then(s => s.val());
+  }
+
   /* Stream realtime: callback(nilai) tiap perubahan. */
   function watch(path, callback) {
     const r = ref(path);
@@ -90,6 +97,7 @@ window.HVCFB = (function () {
     root: ROOT,
     init: init,
     get: get,
+    getStrict: getStrict,
     watch: watch,
     push: push,
     set: setPath,
