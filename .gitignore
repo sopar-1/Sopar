@@ -38,3 +38,4 @@ oauth_login.py
 run4.sh
 json
 rules_backup_*.json
+*.bak.*
