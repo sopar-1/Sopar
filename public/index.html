@@ -117,7 +117,7 @@
       <span class="sticker">Est. 2021</span>
       <div class="gc-head">
         <span class="gc-title"><svg class="ic"><use href="#i-shield"/></svg>Guild Card</span>
-        <span class="badge" id="fbBadge" title="Status server Firebase"><span class="dot"></span><span id="fbBadgeText">Menghubungkan…</span></span>
+        <span class="badge" id="fbBadge" title="Status koneksi server"><span class="dot"></span><span id="fbBadgeText">Menghubungkan…</span></span>
       </div>
       <p class="gc-tag">HVC</p>
       <ul class="gc-rows">
@@ -295,7 +295,7 @@
         <h3 class="card-title"><svg class="ic"><use href="#i-msg"/></svg>Tanya Jawab</h3>
         <div class="faq">
           <button class="faq-q" type="button" aria-expanded="false"><span>Bagaimana cara mendaftar?</span><svg class="ic"><use href="#i-chevron-down"/></svg></button>
-          <div class="faq-a"><div><p>Hubungi pengurus melalui salah satu kanal kontak, sertakan tangkapan layar statistik in-game dan UID kamu. Pengurus akan mengirimkan formulir singkat.</p></div></div>
+          <div class="faq-a"><div><p>Hubungi pengurus melalui kanal kontak resmi dengan menyertakan tangkapan layar statistik in-game dan UID Anda. Pengurus akan mengirimkan tautan formulir pendaftaran.</p></div></div>
         </div>
         <div class="faq">
           <button class="faq-q" type="button" aria-expanded="false"><span>Wajib pakai tag HVC?</span><svg class="ic"><use href="#i-chevron-down"/></svg></button>
@@ -316,28 +316,28 @@
 
   <section class="sec wrap" id="daftar" aria-labelledby="daftarTitle">
     <div class="sec-head" data-reveal>
-      <p class="kicker"><svg class="ic"><use href="#i-send"/></svg>Formulir Pendaftaran</p>
-      <h2 id="daftarTitle">Kirim data <span class="hl-2">trial</span></h2>
-      <p class="sec-sub">Data langsung masuk ke server Firebase dan dibaca leader secara realtime.</p>
+      <p class="kicker"><svg class="ic"><use href="#i-send"/></svg>Pendaftaran Anggota</p>
+      <h2 id="daftarTitle">Ajukan <span class="hl-2">trial</span> bersama kami</h2>
+      <p class="sec-sub">Lengkapi data berikut dengan benar. Setiap pendaftaran ditinjau langsung oleh leader dan coach.</p>
     </div>
     <form class="form-card" id="joinForm" novalidate data-reveal>
       <div class="form-head">
         <h3 class="card-title"><svg class="ic"><use href="#i-id-card"/></svg>Data Pemain</h3>
-        <span class="mono form-live" id="formLive"><span class="dot"></span><span id="formLiveText">siap</span></span>
+        <span class="mono form-live" id="formLive"><span class="dot"></span><span id="formLiveText">siap diisi</span></span>
       </div>
       <div class="form-grid">
         <label class="field">
-          <span>Nama IGN <b>*</b></span>
-          <input type="text" name="ign" required maxlength="24" placeholder="cth. HavocZaki" autocomplete="nickname" />
+          <span>Nama IGN (dalam game) <b>*</b></span>
+          <input type="text" name="ign" required maxlength="24" placeholder="Contoh: HavocZaki" autocomplete="nickname" />
         </label>
         <label class="field">
           <span>UID Free Fire <b>*</b></span>
-          <input type="text" name="uid" required inputmode="numeric" pattern="[0-9 ]{6,20}" maxlength="20" placeholder="cth. 8842 1190" />
+          <input type="text" name="uid" required inputmode="numeric" pattern="[0-9 ]{6,20}" maxlength="20" placeholder="Contoh: 88421190" />
         </label>
         <label class="field">
-          <span>Role utama <b>*</b></span>
+          <span>Peran utama <b>*</b></span>
           <select name="role" required>
-            <option value="">Pilih role…</option>
+            <option value="">Pilih peran…</option>
             <option value="rusher">Rusher</option>
             <option value="sniper">Sniper</option>
             <option value="support">Support</option>
@@ -345,35 +345,35 @@
           </select>
         </label>
         <label class="field">
-          <span>Kontak WA / Discord <b>*</b></span>
-          <input type="text" name="contact" required maxlength="40" placeholder="cth. 0812xxxx / havoc#0001" />
+          <span>Kontak WhatsApp / Discord <b>*</b></span>
+          <input type="text" name="contact" required maxlength="40" placeholder="Contoh: 0812xxxxxxxx atau havoc#0001" />
         </label>
         <label class="field field--sm">
-          <span>K/D</span>
-          <input type="text" name="kd" inputmode="decimal" maxlength="6" placeholder="cth. 3.4" />
+          <span>Rasio K/D</span>
+          <input type="text" name="kd" inputmode="decimal" maxlength="6" placeholder="Contoh: 3.4" />
         </label>
         <label class="field field--sm">
-          <span>Headshot %</span>
-          <input type="text" name="hs" inputmode="numeric" maxlength="4" placeholder="cth. 30" />
+          <span>Headshot (%)</span>
+          <input type="text" name="hs" inputmode="numeric" maxlength="4" placeholder="Contoh: 30" />
         </label>
       </div>
       <label class="field">
-        <span>Pengalaman / catatan</span>
-        <textarea name="note" rows="3" maxlength="400" placeholder="Turnamen yang pernah diikuti, jadwal aktif, dsb."></textarea>
+        <span>Pengalaman dan catatan tambahan</span>
+        <textarea name="note" rows="3" maxlength="400" placeholder="Tuliskan pengalaman turnamen, jadwal aktif bermain, dan informasi lain yang relevan."></textarea>
       </label>
       <div class="form-foot">
         <button class="btn btn--ink" type="submit" id="joinSubmit"><svg class="ic"><use href="#i-send"/></svg>Kirim Pendaftaran</button>
         <p class="mono form-status" id="formStatus" role="status" aria-live="polite"></p>
       </div>
-      <p class="note"><svg class="ic"><use href="#i-lock"/></svg>Data tersimpan di Realtime Database project <b>sopar-3c373</b> pada path <span class="mono">/sopar/pendaftaran</span>.</p>
+      <p class="note"><svg class="ic"><use href="#i-lock"/></svg>Data yang Anda kirim hanya digunakan untuk proses seleksi dan tidak dibagikan kepada pihak lain.</p>
     </form>
   </section>
 
   <section class="sec wrap" id="kontak" aria-labelledby="joinTitle">
     <div class="join" data-reveal>
       <p class="kicker kicker--light"><svg class="ic"><use href="#i-flame"/></svg>Batch #12 · Slot Terbatas</p>
-      <h2 id="joinTitle">Siap bikin <span class="hl-2">havoc?</span></h2>
-      <p>Pilih kanal yang paling nyaman. Sertakan tangkapan layar statistik dan UID, pengurus kami membalas maksimal 1x24 jam.</p>
+      <h2 id="joinTitle">Siap bergabung bersama <span class="hl-2">Havoc Squad?</span></h2>
+      <p>Pilih kanal komunikasi yang paling nyaman bagi Anda. Sertakan tangkapan layar statistik dan UID; pengurus akan membalas dalam 1×24 jam.</p>
       <div class="socials">
         <a class="btn btn--flame" href="#" data-soon><svg class="ic"><use href="#i-msg"/></svg>Discord</a>
         <a class="btn" href="#" data-soon><svg class="ic"><use href="#i-phone"/></svg>WhatsApp</a>

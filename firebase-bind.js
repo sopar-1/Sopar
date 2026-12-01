@@ -165,16 +165,16 @@
       statusEl.textContent = msg;
       statusEl.dataset.kind = kind || '';
     }
-    if (liveText) liveText.textContent = kind === 'err' ? 'gagal' : (kind === 'ok' ? 'terkirim' : 'siap');
+    if (liveText) liveText.textContent = kind === 'err' ? 'gagal' : (kind === 'ok' ? 'terkirim' : 'siap diisi');
   }
 
   function validate(data) {
     if (!data.ign) return 'Nama IGN wajib diisi.';
     if (data.ign.length < 3) return 'Nama IGN minimal 3 karakter.';
     const uid = (data.uid || '').replace(/\s+/g, '');
-    if (!/^\d{6,20}$/.test(uid)) return 'UID harus angka 6–20 digit.';
-    if (!data.role) return 'Pilih role utama.';
-    if (!data.contact || data.contact.length < 4) return 'Kontak WA / Discord wajib diisi.';
+    if (!/^\d{6,20}$/.test(uid)) return 'UID harus berupa angka 6–20 digit.';
+    if (!data.role) return 'Silakan pilih peran utama.';
+    if (!data.contact || data.contact.length < 4) return 'Kontak WhatsApp atau Discord wajib diisi.';
     return null;
   }
 
@@ -190,33 +190,28 @@
       if (err) { say(err, 'err'); return; }
 
       if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.busy = '1'; }
-      say('Mengirim ke Firebase…', 'wait');
+      say('Mengirim pendaftaran…', 'wait');
 
       FB.push('pendaftaran', data)
         .then(() => {
           sentCount += 1;
           refreshSentNote();
-          say('Terkirim! Admin akan menghubungi maksimal 1x24 jam.', 'ok');
+          say('Pendaftaran terkirim. Pengurus akan menghubungi Anda dalam 1×24 jam.', 'ok');
           form.reset();
         })
         .catch(e2 => {
-          say('Gagal mengirim: ' + e2.message, 'err');
+          say('Pendaftaran gagal dikirim. Silakan coba lagi.', 'err');
         })
         .finally(() => {
           if (submitBtn) { submitBtn.disabled = false; delete submitBtn.dataset.busy; }
-          setTimeout(() => { if (liveText) liveText.textContent = 'siap'; }, 4000);
+          setTimeout(() => { if (liveText) liveText.textContent = 'siap diisi'; }, 4000);
         });
     });
   }
 
   /* ---------- jumlah kiriman sesi ini (pendaftaran tidak bisa dibaca publik) ---------- */
   let sentCount = 0;
-  function refreshSentNote() {
-    const note = $('#joinForm .note .mono');
-    if (note) note.textContent = sentCount
-      ? '/sopar/pendaftaran · ' + sentCount + ' terkirim dari perangkat ini'
-      : '/sopar/pendaftaran · siap menerima';
-  }
+  function refreshSentNote() { /* catatan teknis internal tidak ditampilkan ke pengunjung */ }
   refreshSentNote();
 
 })();
