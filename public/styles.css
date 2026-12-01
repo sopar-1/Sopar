@@ -141,7 +141,6 @@ main,.nav,.foot,.ticker{position:relative;z-index:1}
 .icon-btn .ic{width:15px;height:15px}
 .icon-btn.done{background:var(--lime)}
 
-.nav-toggle{display:none}
 .ic-close{display:none}
 
 /* ---------- Hero ---------- */
@@ -487,6 +486,36 @@ h1{
 }
 .foot .brand-text{font-size:1rem}
 
+/* ---------- Bottom Nav (mobile) ---------- */
+.bottom-nav{
+  display:none;
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  grid-template-columns:repeat(auto-fit,minmax(0,1fr));
+  background:var(--paper);
+  border-top:var(--line);
+  padding:.32rem .3rem calc(.32rem + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 0 0 rgba(11,11,15,.08);
+}
+.bottom-nav .bn-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16rem;
+  padding:.42rem .1rem;
+  font-family:var(--font-mono);font-size:.62rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink);opacity:.62;
+  border:2px solid transparent;
+  transition:opacity .15s,background .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav .bn-item .ic{width:19px;height:19px}
+.bottom-nav .bn-item:active{transform:translateY(1px)}
+.bottom-nav .bn-item[aria-current="page"],
+.bottom-nav .bn-item.is-active{
+  opacity:1;background:var(--lime);border-color:var(--ink);
+}
+.bottom-nav .bn-item--cta{opacity:1;background:var(--flame);color:#fff;border-color:var(--ink)}
+.bottom-nav .bn-item--cta .ic{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.bottom-nav .bn-item{transition:none}}
+
 /* ---------- Toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);
@@ -566,19 +595,12 @@ h1{
   .recruit{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .nav-toggle{display:grid}
-  .nav-links{
-    position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:var(--paper);border-bottom:var(--line);
-    padding:.5rem;display:none;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:.75rem .8rem;border:2px solid transparent}
-  .nav-links a:hover{transform:none}
+  .nav-links{display:none}
+  .nav-actions{gap:0}
   .nav-actions>.btn{display:none}
-  .nav-toggle[aria-expanded="true"] .ic-menu{display:none}
-  .nav-toggle[aria-expanded="true"] .ic-close{display:block}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav{display:grid}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .awards{grid-template-columns:1fr}
   .hero{padding-block:2.6rem 1rem}
   .gc-tag{font-size:3.2rem}

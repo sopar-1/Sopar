@@ -65,10 +65,6 @@
     </nav>
     <div class="nav-actions">
       <a class="btn btn--flame btn--sm" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
-      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
-        <svg class="ic ic-menu"><use href="#i-menu"/></svg>
-        <svg class="ic ic-close"><use href="#i-x"/></svg>
-      </button>
     </div>
   </div></header>
 
@@ -227,6 +223,12 @@
     <a class="btn btn--sm" href="index.html"><svg class="ic"><use href="#i-arrow-right"/></svg>Ke Home</a>
   </div>
 </footer>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah">
+  <a class="bn-item" href="index.html"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
+  <a class="bn-item" href="index.html#rules"><svg class="ic"><use href="#i-shield"/></svg><span>Rules</span></a>
+  <a class="bn-item" href="chat.html" aria-current="page"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
+  <a class="bn-item bn-item--cta" href="index.html#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a></nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
