@@ -150,6 +150,7 @@
     // item yang href-nya anchor di halaman ini (scrollspy)
     const anchors = $$('.bn-item', bottomNav)
       .map((a) => {
+        if (a.classList.contains('bn-item--cta')) return null;
         const href = a.getAttribute('href') || '';
         if (a.getAttribute('aria-current') === 'page') return null;
         if (!href.startsWith('#')) return null;
@@ -162,6 +163,7 @@
       const setActive = (a) => {
         $$('.bn-item', bottomNav).forEach((x) => {
           if (x.getAttribute('aria-current') === 'page') return;
+          if (x.classList.contains('bn-item--cta')) return;
           x.classList.toggle('is-active', x === a);
         });
       };
