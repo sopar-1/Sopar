@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Live Chat — HAVOC SQUAD</title>
-<meta name="description" content="Live chat HAVOC SQUAD — markas obrolan anggota. Masuk dengan akun anggota untuk bergabung." />
+<title>Live Chat — HAVOC SQUAD FF &amp; SAMP</title>
+<meta name="description" content="Live chat HAVOC SQUAD — ruang obrolan komunitas FF &amp; SAMP. Masuk dengan akun anggota untuk bergabung." />
 <meta name="theme-color" content="#0b0b0f" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebasedatabase.app https://*.googleapis.com wss://*.firebasedatabase.app https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -65,10 +65,6 @@
     </nav>
     <div class="nav-actions">
       <a class="btn btn--flame btn--sm" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
-      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
-        <svg class="ic ic-menu"><use href="#i-menu"/></svg>
-        <svg class="ic ic-close"><use href="#i-x"/></svg>
-      </button>
     </div>
   </div></header>
 
@@ -77,7 +73,7 @@
 <section class="sec wrap" id="chat" aria-labelledby="chatTitle">
     <div class="sec-head" data-reveal>
       <p class="kicker"><svg class="ic"><use href="#i-msg"/></svg>Live Chat</p>
-      <h2 id="chatTitle">Markas <span class="hl-2">live</span></h2>
+      <h2 id="chatTitle">Chat <span class="hl-2">komunitas</span></h2>
       <p class="sec-sub">Ruang obrolan resmi anggota. Masuk dengan akun HAVOC SQUAD untuk bergabung dan mengirim pesan.</p>
     </div>
 
@@ -88,8 +84,8 @@
           <div class="dc-gate-head">
             <span class="dc-logo"><svg class="ic"><use href="#i-skull"/></svg></span>
             <div class="dc-gate-titlebox">
-              <h3 class="dc-gate-title">Havoc<span>Squad</span> Live</h3>
-              <p class="mono">Masuk untuk bergabung ke ruang obrolan</p>
+              <h3 class="dc-gate-title">Havoc<span>Squad</span> Live Chat</h3>
+              <p class="mono">Silakan masuk untuk bergabung ke ruang obrolan</p>
             </div>
             <span class="dc-badge mono"><svg class="ic"><use href="#i-lock"/></svg>Khusus anggota</span>
           </div>
@@ -105,49 +101,49 @@
               <input name="uid" type="text" maxlength="20" placeholder="sopar" autocomplete="username" autocapitalize="none" spellcheck="false" required />
             </label>
             <label class="field">
-              <span>Password <b>*</b></span>
+              <span>Kata sandi <b>*</b></span>
               <input name="password" type="password" maxlength="64" placeholder="••••••••" autocomplete="current-password" required />
             </label>
-            <button class="btn btn--flame dc-submit" type="submit"><svg class="ic"><use href="#i-arrow-right"/></svg>Masuk ke markas</button>
+            <button class="btn btn--flame dc-submit" type="submit"><svg class="ic"><use href="#i-arrow-right"/></svg>Masuk ke chat</button>
           </form>
 
           <form class="dc-form" id="dcRegForm" data-panel="daftar" hidden novalidate>
             <div class="dc-form-row">
               <label class="field">
                 <span>Nama pengguna <b>*</b></span>
-                <input name="uid" type="text" maxlength="20" minlength="3" placeholder="cth. sopar" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+                <input name="uid" type="text" maxlength="20" minlength="3" placeholder="Contoh: sopar" autocomplete="username" autocapitalize="none" spellcheck="false" required />
               </label>
               <label class="field">
                 <span>Nama tampilan <b>*</b></span>
-                <input name="name" type="text" maxlength="24" placeholder="cth. Sopar" autocomplete="nickname" required />
+                <input name="name" type="text" maxlength="24" placeholder="Contoh: Sopar" autocomplete="nickname" required />
               </label>
             </div>
             <div class="dc-form-row">
               <label class="field">
-                <span>Password <b>*</b></span>
-                <input name="password" type="password" maxlength="64" minlength="6" placeholder="min. 6 karakter" autocomplete="new-password" required />
+                <span>Kata sandi <b>*</b></span>
+                <input name="password" type="password" maxlength="64" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" required />
               </label>
               <label class="field">
-                <span>Ulangi password <b>*</b></span>
-                <input name="password2" type="password" maxlength="64" minlength="6" placeholder="ulangi" autocomplete="new-password" required />
+                <span>Ulangi kata sandi <b>*</b></span>
+                <input name="password2" type="password" maxlength="64" minlength="6" placeholder="Ulangi kata sandi" autocomplete="new-password" required />
               </label>
             </div>
             <button class="btn btn--flame dc-submit" type="submit"><svg class="ic"><use href="#i-check"/></svg>Buat akun</button>
           </form>
 
           <p class="dc-msg mono" id="dcGateMsg" role="status" aria-live="polite"></p>
-          <p class="dc-fine mono"><svg class="ic"><use href="#i-lock"/></svg>Kata sandi tersimpan sebagai hash SHA-256, tidak pernah dalam bentuk asli.</p>
+          <p class="dc-fine mono"><svg class="ic"><use href="#i-lock"/></svg>Kata sandi Anda disimpan secara aman dan tidak dapat dilihat oleh siapa pun.</p>
         </div>
       </div>
 
       <!-- ============ SHELL CHAT ============ -->
       <div class="dc-shell" id="dcShell" hidden>
         <aside class="dc-rail">
-          <div class="dc-guild">
+          <div class="dc-comm">
             <span class="dc-logo dc-logo--sm"><svg class="ic"><use href="#i-flame"/></svg></span>
             <div>
               <b>Havoc Squad</b>
-              <span class="mono">markas · id</span>
+              <span class="mono">komunitas · id</span>
             </div>
           </div>
           <p class="dc-rail-label mono">Kanal teks</p>
@@ -227,6 +223,12 @@
     <a class="btn btn--sm" href="index.html"><svg class="ic"><use href="#i-arrow-right"/></svg>Ke Home</a>
   </div>
 </footer>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah">
+  <a class="bn-item" href="index.html"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
+  <a class="bn-item" href="index.html#rules"><svg class="ic"><use href="#i-shield"/></svg><span>Rules</span></a>
+  <a class="bn-item" href="chat.html" aria-current="page"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
+  <a class="bn-item bn-item--cta" href="index.html#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a></nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>

@@ -1,5 +1,5 @@
 /* ============================================================
-   HAVOC SQUAD — interactions
+   HAVOC SQUAD (FF & SAMP) — interactions
    ============================================================ */
 (function () {
   'use strict';
@@ -144,32 +144,41 @@
     });
   });
 
-  /* ---------- Mobile nav ---------- */
-  const navToggle = $('#navToggle');
-  const navLinks = $('#navLinks');
+  /* ---------- Bottom nav: tandai menu aktif ---------- */
+  const bottomNav = $('#bottomNav');
+  if (bottomNav) {
+    // item yang href-nya anchor di halaman ini (scrollspy)
+    const anchors = $$('.bn-item', bottomNav)
+      .map((a) => {
+        if (a.classList.contains('bn-item--cta')) return null;
+        const href = a.getAttribute('href') || '';
+        if (a.getAttribute('aria-current') === 'page') return null;
+        if (!href.startsWith('#')) return null;
+        const target = document.getElementById(href.slice(1));
+        return target ? { a, target } : null;
+      })
+      .filter(Boolean);
 
-  function closeNav() {
-    if (!navLinks || !navToggle) return;
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Buka menu');
-  }
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-    });
-    navLinks.addEventListener('click', (e) => {
-      if (e.target.closest('a')) closeNav();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeNav();
-    });
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) closeNav();
-    });
+    if (anchors.length && 'IntersectionObserver' in window) {
+      const setActive = (a) => {
+        $$('.bn-item', bottomNav).forEach((x) => {
+          if (x.getAttribute('aria-current') === 'page') return;
+          if (x.classList.contains('bn-item--cta')) return;
+          x.classList.toggle('is-active', x === a);
+        });
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const found = anchors.find((x) => x.target === en.target);
+            if (found) setActive(found.a);
+          });
+        },
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      );
+      anchors.forEach((x) => io.observe(x.target));
+    }
   }
 
   /* ---------- Link "Segera hadir" ---------- */
