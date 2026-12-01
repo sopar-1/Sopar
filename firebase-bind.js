@@ -1,5 +1,5 @@
 /* ============================================================
-   HAVOC SQUAD — Firebase binding
+   HAVOC SQUAD (FF & SAMP) — Firebase binding
    Hidrasi meta/roster/statistik dari RTDB + submit form daftar.
    Bergantung pada: firebase.js (window.HVCFB)
    ============================================================ */
@@ -53,7 +53,7 @@
   function applyMeta(m) {
     if (!m) return;
     setText('chipTag', m.tag);
-    setText('chipTier', m.tier);
+    setText('chipTier', m.divisions || 'FF & SAMP');
     setText('gcLeader', m.leader);
     setText('gcRegion', m.region);
     setText('gcHours', m.activeHours);
@@ -85,10 +85,10 @@
     }
     if (m.uidGuild) {
       $$('.js-copy[data-copy]').forEach(btn => {
-        if (btn.dataset.label === 'UID guild') {
+        if (btn.dataset.label === 'UID komunitas') {
           btn.dataset.copy = m.uidGuild;
           const sib = btn.previousElementSibling;
-          if (sib && sib.classList.contains('mono')) sib.textContent = 'UID Guild · ' + m.uidGuild;
+          if (sib && sib.classList.contains('mono')) sib.textContent = 'UID Komunitas · ' + m.uidGuild;
         }
       });
     }
@@ -172,8 +172,8 @@
     if (!data.ign) return 'Nama IGN wajib diisi.';
     if (data.ign.length < 3) return 'Nama IGN minimal 3 karakter.';
     const uid = (data.uid || '').replace(/\s+/g, '');
-    if (!/^\d{6,20}$/.test(uid)) return 'UID harus berupa angka 6–20 digit.';
-    if (!data.role) return 'Silakan pilih peran utama.';
+    if (uid.length < 3) return 'UID Free Fire atau nickname SAMP minimal 3 karakter.';
+    if (!data.role) return 'Silakan pilih divisi atau peran.';
     if (!data.contact || data.contact.length < 4) return 'Kontak WhatsApp atau Discord wajib diisi.';
     return null;
   }
@@ -196,7 +196,7 @@
         .then(() => {
           sentCount += 1;
           refreshSentNote();
-          say('Pendaftaran terkirim. Pengurus akan menghubungi Anda dalam 1×24 jam.', 'ok');
+          say('Pendaftaran terkirim. Pengurus komunitas akan menghubungi Anda dalam 1×24 jam.', 'ok');
           form.reset();
         })
         .catch(e2 => {

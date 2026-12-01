@@ -14,3 +14,27 @@ sopar.py
 # deps & scratch (termux)
 node_modules/
 .work/
+
+# token/sesi lokal (JANGAN push)
+.owner_token*
+.owner_uid
+.idt
+.login_url
+.newproj
+.oauth.log
+auth_url.txt
+.firebase/
+.t.log
+.x.log
+fblogin.log
+deploy*.log
+deploy*.py
+*.bak
+*.bak-*
+
+# helper login berisi kredensial & snapshot sensitif
+fblogin.py
+oauth_login.py
+run4.sh
+json
+rules_backup_*.json

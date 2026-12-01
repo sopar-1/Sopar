@@ -1,5 +1,5 @@
 /* ============================================================
-   HAVOC SQUAD — interactions
+   HAVOC SQUAD (FF & SAMP) — interactions
    ============================================================ */
 (function () {
   'use strict';

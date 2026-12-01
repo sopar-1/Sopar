@@ -126,22 +126,36 @@
 
   /* ---------- login otomatis setelah daftar ---------- */
   async function establishSession(uid, hash) {
-    const sid = randomSalt();
-    await FB.set('sess/' + uid, { h: hash, sid: sid, ts: Date.now() });
+    const payload = { h: hash, sid: randomSalt(), ts: Date.now() };
+    try {
+      await withTimeout(FB.set('sess/' + uid, payload), 9000, 'sesi login');
+    } catch (e) {
+      if (isPermErr(e)) throw e;              /* password salah: jangan diulang */
+      await new Promise(r => setTimeout(r, 700));
+      payload.ts = Date.now();
+      await withTimeout(FB.set('sess/' + uid, payload), 14000, 'sesi login');
+    }
   }
 
   async function doLogin(uid, pw) {
-    const salt = await withTimeout(FB.get('auth/' + uid + '/salt'), 12000, 'data akun');
+    if (gateMsg) say(gateMsg, 'Menghubungkan ke server…');
+    const salt = await withTimeout(FB.getStrict('auth/' + uid + '/salt'), 10000, 'data akun');
     if (!salt) throw new Error('Akun tidak ditemukan. Daftar dulu.');
+
+    if (gateMsg) say(gateMsg, 'Memeriksa password…');
     const hash = await sha256(salt + ':' + pw);
+
+    /* profil + status diambil bersamaan dengan penulisan sesi */
+    const extra = [FB.get('members/' + uid), FB.get('mflags/' + uid)];
     try {
-      await withTimeout(establishSession(uid, hash), 12000, 'sesi login');
+      await establishSession(uid, hash);
     } catch (e) {
       if (isPermErr(e)) throw new Error('Password salah.');
       throw e;
     }
-    const mem = await withTimeout(FB.get('members/' + uid), 12000, 'profil');
-    const flags = await withTimeout(FB.get('mflags/' + uid), 12000, 'status akun');
+    if (gateMsg) say(gateMsg, 'Membuka markas…');
+    const got = await Promise.all(extra.map(function (q) { return withTimeout(q, 10000, 'profil'); }));
+    const mem = got[0], flags = got[1];
     state.me = { uid: uid, name: (mem && mem.name) || uid, role: (mem && mem.role) || 'member' };
     state.mod = flags || null;
     ls(LS_SESSION, uid);
@@ -205,8 +219,8 @@
 
     try {
       if (!FB || !FB.init()) throw new Error('Firebase tidak aktif');
-      await withTimeout(doLogin(uid, pw), 20000, 'login');
-      const mod = await withTimeout(FB.get('mflags/' + uid), 12000, 'status akun');
+      await withTimeout(doLogin(uid, pw), 32000, 'login');
+      const mod = state.mod;
       if (mod && mod.deleted === true) {
         ls(LS_SESSION, null);
         throw new Error('Akun ini sudah tidak aktif.');
@@ -634,6 +648,8 @@
   /* ---------- start ---------- */
   if (!FB) { say(gateMsg, 'Firebase tidak termuat.', 'err'); return; }
   FB.init();
+  /* panaskan koneksi realtime sejak awal supaya login tidak menunggu handshake */
+  try { FB.get('meta').then(function () {}, function () {}); } catch (e) {}
   state.adminKey = ls(LS_KEY) || '';
 
   const saved = ls(LS_SESSION);
