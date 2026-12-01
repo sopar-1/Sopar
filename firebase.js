@@ -1,20 +1,20 @@
 /* ============================================================
    HAVOC SQUAD — Firebase layer (server)
-   Project : jasaja-72470  |  Realtime Database (asia-southeast1)
+   Project : sopar-3c373  |  Realtime Database (asia-southeast1)
    Path    : /sopar
    ============================================================ */
 window.HVCFB = (function () {
   'use strict';
 
   const firebaseConfig = {
-    apiKey: "AIzaSyC14Jj2CP10FyNYWVkEAGboKJzMcsq4Lbs",
-    authDomain: "jasaja-72470.firebaseapp.com",
-    databaseURL: "https://jasaja-72470-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "jasaja-72470",
-    storageBucket: "jasaja-72470.firebasestorage.app",
-    messagingSenderId: "1041724164054",
-    appId: "1:1041724164054:web:6a7387980cec441c128677",
-    measurementId: "G-9YEPZHSVBF"
+    apiKey: "AIzaSyD7TQF_v-g0tDIwHZ6rYM-ponMsw56DZEg",
+    authDomain: "sopar-3c373.firebaseapp.com",
+    databaseURL: "https://sopar-3c373-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "sopar-3c373",
+    storageBucket: "sopar-3c373.firebasestorage.app",
+    messagingSenderId: "51006206047",
+    appId: "1:51006206047:web:79280c8f568ddd672aabea",
+    measurementId: "G-9J76BJR0WW"
   };
 
   const ROOT = 'sopar';
@@ -64,6 +64,27 @@ window.HVCFB = (function () {
     return r.push(Object.assign({ createdAt: Date.now(), ua: navigator.userAgent.slice(0, 120) }, data));
   }
 
+  /* Tulis/timpa nilai di path tertentu. */
+  function setPath(path, data) {
+    const r = ref(path);
+    if (!r) return Promise.reject(new Error('Firebase tidak aktif'));
+    return r.set(data);
+  }
+
+  /* Update sebagian (merge) di path tertentu. */
+  function update(path, data) {
+    const r = ref(path);
+    if (!r) return Promise.reject(new Error('Firebase tidak aktif'));
+    return r.update(data);
+  }
+
+  /* Hapus node di path tertentu. */
+  function remove(path) {
+    const r = ref(path);
+    if (!r) return Promise.reject(new Error('Firebase tidak aktif'));
+    return r.remove();
+  }
+
   return {
     config: firebaseConfig,
     root: ROOT,
@@ -71,6 +92,9 @@ window.HVCFB = (function () {
     get: get,
     watch: watch,
     push: push,
+    set: setPath,
+    update: update,
+    remove: remove,
     get status() { return error ? 'error' : (ready ? 'online' : 'idle'); },
     get lastError() { return error ? error.message : null; }
   };

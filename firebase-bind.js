@@ -194,6 +194,8 @@
 
       FB.push('pendaftaran', data)
         .then(() => {
+          sentCount += 1;
+          refreshSentNote();
           say('Terkirim! Admin akan menghubungi maksimal 1x24 jam.', 'ok');
           form.reset();
         })
@@ -207,11 +209,14 @@
     });
   }
 
-  /* ---------- info jumlah pendaftar (realtime) ---------- */
-  FB.watch('pendaftaran', list => {
-    const n = list ? Object.keys(list).length : 0;
+  /* ---------- jumlah kiriman sesi ini (pendaftaran tidak bisa dibaca publik) ---------- */
+  let sentCount = 0;
+  function refreshSentNote() {
     const note = $('#joinForm .note .mono');
-    if (note) note.textContent = '/sopar/pendaftaran · ' + n + ' entri';
-  });
+    if (note) note.textContent = sentCount
+      ? '/sopar/pendaftaran · ' + sentCount + ' terkirim dari perangkat ini'
+      : '/sopar/pendaftaran · siap menerima';
+  }
+  refreshSentNote();
 
 })();

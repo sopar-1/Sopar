@@ -1,0 +1,95 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sopar": {
+      ".read": false,
+      ".write": false,
+      "meta": {
+        ".read": true,
+        ".write": false
+      },
+      "roster": {
+        ".read": true,
+        ".write": false
+      },
+      "admins": {
+        ".read": true,
+        ".write": false
+      },
+      "secret": {
+        ".read": false,
+        ".write": false
+      },
+      "pendaftaran": {
+        ".read": false,
+        ".write": false,
+        "$id": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['ign','uid','role','contact']) && newData.child('ign').isString() && newData.child('ign').val().length >= 3 && newData.child('ign').val().length <= 24 && newData.child('uid').isString() && newData.child('uid').val().matches(/^[0-9]{6,20}$/) && newData.child('role').isString() && newData.child('role').val().length <= 20 && newData.child('contact').isString() && newData.child('contact').val().length >= 4 && newData.child('contact').val().length <= 40 && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 400)) && (!newData.child('kd').exists() || (newData.child('kd').isString() && newData.child('kd').val().length <= 6)) && (!newData.child('hs').exists() || (newData.child('hs').isString() && newData.child('hs').val().length <= 4)) && (!newData.child('createdAt').exists() || newData.child('createdAt').isNumber()) && (!newData.child('ua').exists() || (newData.child('ua').isString() && newData.child('ua').val().length <= 120)) && newData.child('ign').val().matches(/^[^<>]*$/) && newData.child('contact').val().matches(/^[^<>]*$/)"
+        }
+      },
+      "auth": {
+        ".read": false,
+        ".write": false,
+        "$user": {
+          ".read": false,
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['salt','hash']) && newData.child('salt').isString() && newData.child('salt').val().length >= 8 && newData.child('salt').val().length <= 64 && newData.child('hash').isString() && newData.child('hash').val().length === 64 && (!newData.child('createdAt').exists() || newData.child('createdAt').isNumber())",
+          "salt": {
+            ".read": true
+          }
+        }
+      },
+      "sess": {
+        ".read": false,
+        ".write": false,
+        "$user": {
+          ".write": "newData.child('h').val() === root.child('sopar/auth').child($user).child('hash').val()",
+          ".validate": "newData.hasChildren(['h','sid','ts']) && newData.child('h').isString() && newData.child('h').val().length === 64 && newData.child('sid').isString() && newData.child('sid').val().matches(/^[a-f0-9]{32}$/) && newData.child('ts').isNumber()"
+        }
+      },
+      "members": {
+        ".read": true,
+        ".write": false,
+        "$user": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['name','createdAt']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 24 && newData.child('name').val().matches(/^[^<>]*$/) && newData.child('createdAt').isNumber() && (!newData.child('role').exists() || newData.child('role').val() === 'member' || ($user === 'sopar' && newData.child('role').val() === 'admin'))"
+        }
+      },
+      "mctrl": {
+        ".read": false,
+        ".write": false,
+        "$user": {
+          ".read": false,
+          ".write": "newData.child('k').val() === root.child('sopar/secret/admin').val()",
+          ".validate": "newData.hasChild('k') && newData.child('k').isString() && newData.child('n').isString() && newData.child('n').val().matches(/^[a-f0-9]{32,64}$/) && newData.child('ts').isNumber()"
+        }
+      },
+      "mflags": {
+        ".read": true,
+        ".write": false,
+        "$user": {
+          ".read": true,
+          ".write": "root.child('sopar/mctrl').child('admin').child('k').val() === root.child('sopar/secret/admin').val() && root.child('sopar/mctrl').child('admin').child('n').val() === newData.child('n').val()",
+          ".validate": "newData.child('n').isString() && newData.child('n').val().matches(/^[a-f0-9]{32,64}$/) && newData.child('active').isBoolean() && newData.child('muted').isBoolean() && newData.child('deleted').isBoolean() && newData.child('ts').isNumber() && (!newData.child('by').exists() || newData.child('by').isString())"
+        }
+      },
+      "chat": {
+        ".read": false,
+        ".write": false,
+        "messages": {
+          ".read": true,
+          ".write": false,
+          ".indexOn": [
+            "ts"
+          ],
+          "$mid": {
+            ".write": "((!data.exists() && newData.exists() && root.child('sopar/auth').child(newData.child('uid').val()).exists() && root.child('sopar/sess').child(newData.child('uid').val()).child('h').val() === root.child('sopar/auth').child(newData.child('uid').val()).child('hash').val() && root.child('sopar/mflags').child(newData.child('uid').val()).child('active').val() !== false && root.child('sopar/mflags').child(newData.child('uid').val()).child('muted').val() !== true && root.child('sopar/mflags').child(newData.child('uid').val()).child('deleted').val() !== true && (newData.child('ch').val() !== 'pengumuman' || root.child('sopar/members').child(newData.child('uid').val()).child('role').val() === 'admin')) || (data.exists() && newData.exists() && newData.child('deleted').val() === true && root.child('sopar/mctrl').child('admin').child('k').val() === root.child('sopar/secret/admin').val() && root.child('sopar/mctrl').child('admin').child('n').val() === newData.child('n').val()))",
+            ".validate": "newData.hasChildren(['uid','text','ts','ch']) && newData.child('uid').isString() && newData.child('uid').val().matches(/^[a-z0-9_.-]{3,20}$/) && newData.child('ch').isString() && (newData.child('ch').val() === 'umum' || newData.child('ch').val() === 'pengumuman' || newData.child('ch').val() === 'rekrutmen') && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 500 && newData.child('text').val().matches(/^[^<>]*$/) && newData.child('ts').isNumber() && (!newData.child('name').exists() || newData.child('name').isString()) && (!newData.child('deleted').exists() || newData.child('deleted').isBoolean()) && (!newData.child('n').exists() || newData.child('n').isString() && newData.child('n').val().matches(/^[a-f0-9]{32,64}$/))"
+          }
+        }
+      }
+    }
+  }
+}

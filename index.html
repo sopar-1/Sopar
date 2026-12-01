@@ -6,9 +6,13 @@
 <title>HAVOC SQUAD — Guild Free Fire</title>
 <meta name="description" content="HAVOC SQUAD (HVC) — guild Free Fire region ID. Roster, pencapaian turnamen, syarat rekrutmen, dan cara gabung squad." />
 <meta name="theme-color" content="#0b0b0f" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebasedatabase.app https://*.googleapis.com wss://*.firebasedatabase.app https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='86'>skull</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+<link rel="dns-prefetch" href="https://sopar-3c373-default-rtdb.asia-southeast1.firebasedatabase.app" />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" /></head>
 <body>
@@ -77,11 +81,8 @@
       <span class="brand-text">Havoc<em>Squad</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-      <a href="#top"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
-      <a href="#roster"><svg class="ic"><use href="#i-users"/></svg><span>Roster</span></a>
-      <a href="#pencapaian"><svg class="ic"><use href="#i-trophy"/></svg><span>Pencapaian</span></a>
-      <a href="#rekrutmen"><svg class="ic"><use href="#i-shield"/></svg><span>Rekrutmen</span></a>
-      <a href="#kontak"><svg class="ic"><use href="#i-send"/></svg><span>Kontak</span></a>
+      <a href="index.html" aria-current="page"><svg class="ic"><use href="#i-gamepad"/></svg><span>Home</span></a>
+      <a href="chat.html"><svg class="ic"><use href="#i-msg"/></svg><span>Chat</span></a>
     </nav>
     <div class="nav-actions">
       <a class="btn btn--flame btn--sm" href="#daftar"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Gabung</span></a>
@@ -294,7 +295,7 @@
         <h3 class="card-title"><svg class="ic"><use href="#i-msg"/></svg>Tanya Jawab</h3>
         <div class="faq">
           <button class="faq-q" type="button" aria-expanded="false"><span>Bagaimana cara mendaftar?</span><svg class="ic"><use href="#i-chevron-down"/></svg></button>
-          <div class="faq-a"><div><p>Chat admin di salah satu kanal kontak, lampirkan screenshot statistik in-game dan UID kamu. Admin akan mengirim formulir singkat.</p></div></div>
+          <div class="faq-a"><div><p>Hubungi pengurus melalui salah satu kanal kontak, sertakan tangkapan layar statistik in-game dan UID kamu. Pengurus akan mengirimkan formulir singkat.</p></div></div>
         </div>
         <div class="faq">
           <button class="faq-q" type="button" aria-expanded="false"><span>Wajib pakai tag HVC?</span><svg class="ic"><use href="#i-chevron-down"/></svg></button>
@@ -364,7 +365,7 @@
         <button class="btn btn--ink" type="submit" id="joinSubmit"><svg class="ic"><use href="#i-send"/></svg>Kirim Pendaftaran</button>
         <p class="mono form-status" id="formStatus" role="status" aria-live="polite"></p>
       </div>
-      <p class="note"><svg class="ic"><use href="#i-lock"/></svg>Data tersimpan di Realtime Database project <b>jasaja-72470</b> pada path <span class="mono">/sopar/pendaftaran</span>.</p>
+      <p class="note"><svg class="ic"><use href="#i-lock"/></svg>Data tersimpan di Realtime Database project <b>sopar-3c373</b> pada path <span class="mono">/sopar/pendaftaran</span>.</p>
     </form>
   </section>
 
@@ -372,7 +373,7 @@
     <div class="join" data-reveal>
       <p class="kicker kicker--light"><svg class="ic"><use href="#i-flame"/></svg>Batch #12 · Slot Terbatas</p>
       <h2 id="joinTitle">Siap bikin <span class="hl-2">havoc?</span></h2>
-      <p>Pilih kanal yang paling nyaman. Kirim screenshot stats dan UID, admin kami balas maksimal 1x24 jam.</p>
+      <p>Pilih kanal yang paling nyaman. Sertakan tangkapan layar statistik dan UID, pengurus kami membalas maksimal 1x24 jam.</p>
       <div class="socials">
         <a class="btn btn--flame" href="#" data-soon><svg class="ic"><use href="#i-msg"/></svg>Discord</a>
         <a class="btn" href="#" data-soon><svg class="ic"><use href="#i-phone"/></svg>WhatsApp</a>
@@ -385,7 +386,9 @@
         <button class="btn btn--sm js-copy" data-copy="88421190" data-label="UID guild" type="button"><svg class="ic"><use href="#i-copy"/></svg>Salin UID</button>
       </div>
     </div>
-  </section></main>
+  </section>
+
+  </main>
 
 <footer class="foot">
   <div class="wrap foot-inner">
