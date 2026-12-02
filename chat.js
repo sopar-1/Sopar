@@ -32,7 +32,7 @@
   const CHANNELS = [
     { id: 'umum',       label: 'umum',       desc: 'obrolan umum anggota' },
     { id: 'pengumuman', label: 'pengumuman', desc: 'pengumuman resmi pengurus' },
-    { id: 'rekrutmen',  label: 'rekrutmen',  desc: 'tanya jawab seputar rekrutmen' }
+    { id: 'rekrutmen',  label: 'rekrutmen',  desc: 'pendaftar baru · hanya pengurus yang bisa menulis' }
   ];
   const LS_SESSION = 'hvc.session';
   const LS_KEY = 'hvc.adminkey';
@@ -371,17 +371,20 @@
   function applyLock() {
     if (!state.me) return;
     const blocked = isBlocked(), muted = isMuted();
-    const adminOnlyChan = state.channel === 'pengumuman' && !state.isAdmin;
+    const adminOnlyChan = (state.channel === 'pengumuman' || state.channel === 'rekrutmen') && !state.isAdmin;
     if (blocked || muted || adminOnlyChan) {
       lockBar.hidden = false;
       lockText.textContent = blocked
         ? 'Akses kirim pesan kamu dibatasi. Kamu masih dapat membaca kanal.'
         : muted
           ? 'Kamu sedang dibatasi untuk mengirim pesan. Silakan baca dulu.'
-          : 'Kanal #pengumuman hanya untuk pengumuman resmi pengurus.';
+          : state.channel === 'rekrutmen'
+            ? 'Kanal #rekrutmen hanya untuk pengurus. Pendaftar baru otomatis masuk ke sini.'
+            : 'Kanal #pengumuman hanya untuk pengumuman resmi pengurus.';
       input.disabled = true; sendBtn.disabled = true;
       input.placeholder = blocked ? 'Akses kirim dibatasi'
         : muted ? 'Sedang dibatasi'
+        : state.channel === 'rekrutmen' ? 'Hanya pengurus yang dapat menulis di #rekrutmen'
         : 'Hanya pengurus yang dapat menulis di sini';
     } else {
       lockBar.hidden = true;
@@ -409,7 +412,9 @@
     const all = Object.keys(state.messages).map(id => {
       const m = state.messages[id] || {};
       return { id: id, uid: m.uid || '?', name: m.name || m.uid || '?', text: m.text || '',
-        ts: m.ts || 0, ch: m.ch || 'umum', deleted: m.deleted === true };
+        ts: m.ts || 0, ch: m.ch || 'umum', deleted: m.deleted === true,
+        src: m.src || '', data: m.data || null, status: m.status || '',
+        byUid: m.byUid || '', statusTs: m.statusTs || 0 };
     }).filter(m => m.ch === state.channel).sort((a, b) => a.ts - b.ts).slice(-250);
 
     const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 120;
@@ -467,6 +472,32 @@
       txt.className = 'dc-row-text';
       txt.textContent = m.deleted ? 'Pesan ini telah dihapus.' : m.text;
       body.appendChild(txt);
+
+      if (m.src === 'daftar' && !m.deleted) {
+        const st = m.status === 'diterima' ? 'diterima' : (m.status === 'ditolak' ? 'ditolak' : 'menunggu');
+        const badge = document.createElement('span');
+        badge.className = 'dc-pill dc-pill--' + st;
+        badge.textContent = st === 'diterima' ? 'DITERIMA' : (st === 'ditolak' ? 'DITOLAK' : 'MENUNGGU');
+        body.appendChild(badge);
+
+        if (state.isAdmin) {
+          const acts = document.createElement('div');
+          acts.className = 'dc-status-acts';
+          [['diterima', 'Terima', 'btn--on', 'check'],
+           ['ditolak', 'Tolak', 'btn--danger', 'x'],
+           ['menunggu', 'Reset', 'btn--warn', 'clock']].forEach(function (o) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn--sm ' + o[2];
+            b.disabled = st === o[0];
+            b.innerHTML = '<svg class="ic"><use href="#i-' + o[3] + '"/></svg>';
+            b.appendChild(document.createTextNode(o[1]));
+            b.addEventListener('click', function () { setStatus(m.id, o[0]); });
+            acts.appendChild(b);
+          });
+          body.appendChild(acts);
+        }
+      }
 
       row.appendChild(body);
       frag.appendChild(row);
@@ -549,6 +580,38 @@
         say(adminMsg, 'Kunci pengurus tidak valid atau ditolak server.', 'err');
       } else {
         say(adminMsg, 'Gagal: ' + ((e && e.message) || e), 'err');
+      }
+    }
+  }
+
+  async function setStatus(id, status) {
+    if (!state.me) return;
+    if (!guardKey()) return;
+    const m = state.messages[id];
+    if (!m) { say(statusEl, 'Pesan tidak ditemukan.', 'err'); return; }
+    const nonce = randomSalt();
+    const payload = {
+      uid: m.uid, name: m.name || m.uid, text: m.text, ts: m.ts, ch: m.ch || 'rekrutmen',
+      src: m.src || 'daftar', status: status || 'menunggu',
+      byUid: state.me.uid, statusTs: Date.now(), n: nonce
+    };
+    if (m.data) payload.data = m.data;
+    if (m.createdAt) payload.createdAt = m.createdAt;
+    say(statusEl, 'Menyimpan status…');
+    try {
+      await FB.set('mctrl/admin', { k: state.adminKey, n: nonce, ts: Date.now() });
+      await FB.set('chat/messages/' + id, payload);
+      say(statusEl, status === 'diterima' ? 'Pendaftar ditandai DITERIMA.'
+        : status === 'ditolak' ? 'Pendaftar ditandai DITOLAK.'
+        : 'Status dikembalikan ke MENUNGGU.', 'ok');
+      setTimeout(function () { if (statusEl.dataset.kind === 'ok') say(statusEl, ''); }, 2500);
+    } catch (e) {
+      if (isPermErr(e)) {
+        state.adminKey = ''; ls(LS_KEY, null);
+        if (adminKeyInput) adminKeyInput.value = '';
+        say(statusEl, 'Kunci pengurus tidak valid atau ditolak server.', 'err');
+      } else {
+        say(statusEl, 'Gagal menyimpan status: ' + ((e && e.message) || e), 'err');
       }
     }
   }
