@@ -962,3 +962,17 @@ h1{
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
 body[data-route="chat"] .only-home{display:none!important}
+
+/* === status pendaftaran rekrutmen === */
+.dc-pill{
+  display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;
+  font:700 .6rem/1.4 var(--mono,monospace);letter-spacing:.08em;
+  border:2px solid var(--ink,#111);
+}
+.dc-pill--menunggu{background:var(--amber,#f5c518);color:#111}
+.dc-pill--diterima{background:var(--lime,#c6f432);color:#111}
+.dc-pill--ditolak{background:#e0310a;color:#fff}
+.dc-status-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dc-status-acts .btn{display:inline-flex;align-items:center;gap:5px}
+.dc-status-acts .btn .ic{width:13px;height:13px}
+.dc-status-acts .btn:disabled{opacity:.45;cursor:default}

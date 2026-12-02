@@ -192,11 +192,44 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.busy = '1'; }
       say('Mengirim pendaftaran…', 'wait');
 
-      FB.push('pendaftaran', data)
-        .then(() => {
+      const ROLE_LABEL = {
+        'ff': 'Free Fire · Umum', 'ff-rusher': 'Free Fire · Rusher', 'ff-sniper': 'Free Fire · Sniper',
+        'ff-support': 'Free Fire · Support', 'ff-igl': 'Free Fire · IGL',
+        'samp': 'SAMP · Freeroam', 'samp-rp': 'SAMP · Roleplay'
+      };
+      const calonUid = 'calon-' + Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 8);
+      const baris = [
+        'Nama IGN: ' + data.ign,
+        'UID/Nick: ' + data.uid,
+        'Peran: ' + (ROLE_LABEL[data.role] || data.role),
+        'Kontak: ' + data.contact
+      ];
+      if (data.kd) baris.push('KD: ' + data.kd);
+      if (data.hs) baris.push('HS: ' + data.hs + '%');
+      if (data.note) baris.push('Catatan: ' + data.note);
+      const ringkas = baris.join(' | ').slice(0, 490);
+
+      const keChat = FB.push('chat/messages', {
+        uid: calonUid,
+        name: data.ign,
+        text: ringkas,
+        ts: Date.now(),
+        ch: 'rekrutmen',
+        src: 'daftar',
+        status: 'menunggu',
+        data: {
+          ign: data.ign, uid: data.uid, role: data.role, contact: data.contact,
+          kd: data.kd || '', hs: data.hs || '', note: data.note || ''
+        }
+      });
+      const keArsip = FB.push('pendaftaran', data);
+
+      Promise.allSettled([keChat, keArsip])
+        .then(hasil => {
+          if (hasil[0].status !== 'fulfilled') throw (hasil[0].reason || new Error('gagal'));
           sentCount += 1;
           refreshSentNote();
-          say('Pendaftaran terkirim. Pengurus komunitas akan menghubungi Anda dalam 1×24 jam.', 'ok');
+          say('Pendaftaran terkirim ke #rekrutmen. Pengurus akan meninjau dan mencentang status Anda.', 'ok');
           form.reset();
         })
         .catch(e2 => {
