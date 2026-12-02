@@ -961,4 +961,9 @@ h1{
 .view{animation:viewIn .22s ease both}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
-body[data-route="chat"] .only-home{display:none!important}
+
+/* ---------- Navigasi satu halaman (Home & Chat) ---------- */
+html{scroll-padding-top:70px}
+#top,#chatSection{scroll-margin-top:70px}
+#chatSection{display:block}
+@media (max-width:640px){html{scroll-padding-top:62px}#top,#chatSection{scroll-margin-top:62px}}
